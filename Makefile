@@ -1,5 +1,10 @@
 all:
 	gcc -Wall --pedantic src/*.c -o bin/gauss
 
+TESTY = 1
+
 test: all
-	bin/gauss dane/A dane/b
+	@for t in $(TESTY); do \
+		echo "===== Test $$t ====="; \
+		bin/gauss dane/$${t}_A dane/$${t}_B; \
+	done
