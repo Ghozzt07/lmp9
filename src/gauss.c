@@ -5,10 +5,15 @@
  * Zwraca 0 - eliminacja zakończona sukcesem
  * Zwraca 1 - macierz osobliwa - dzielenie przez 0
  */
+double mod(double x) {
+	return x < 0.0 ? -x : x;
+}
+
 int eliminate(Matrix *mat, Matrix *b){
 	int n = mat->r;
 
 	for(int k = 0; k < n - 1; k++) {
+<<<<<<< HEAD
 		/* wybór elementu głównego w kolumnie k */
 		int max = k;
 		for(int i = k + 1; i < n; i++) {
@@ -31,9 +36,35 @@ int eliminate(Matrix *mat, Matrix *b){
 		}
 
 		if(mat->data[k][k] == 0) {
+=======
+		// Wybor elementu glownego
+		int max_row = k;
+		double max_val = mod(mat->data[k][k]);
+
+		for(int i = k + 1; i < n; i++) {
+			if(mod(mat->data[i][k]) > max_val) {
+				max_val = mod(mat->data[i][k]);
+				max_row = i;
+			}
+		}		
+
+		if(max_val == 0) {
+>>>>>>> 656434b (Dodanie wyboru elementu glownego)
 			return 1;
 		}
 
+		// Zamiana wierszy
+		if(max_row != k) {
+			double *tmp_row = mat->data[k];
+			mat->data[k] = mat->data[max_row];
+			mat->data[max_row] = tmp_row;
+
+			double tmp_b = b->data[k][0];
+			b->data[k][0] = b->data[max_row][0];
+			b->data[max_row][0] = tmp_b;
+		}
+		
+		// Eliminacja
 		for(int i = k + 1; i < n; i++) {
 			double mnoznik = mat->data[i][k] / mat->data[k][k];
 
