@@ -32,14 +32,14 @@ int  backsubst(Matrix *x, Matrix *A, Matrix *B) {
 
 				// 3. Obliczanie
 				for (int row = A->r -1; row >= 0; row--) {
-					double *_x = &x->data[row][1];
+					double *_x = &x->data[row][0];
 					
 					// Dodać b_x do danego x'a
-					*_x = B->data[row][1];
+					*_x = B->data[row][0];
 
 					// Odejmowac czastki
 					for (int i = A->r - 1; i > row; i--) {
-						*_x -= A->data[row][i] * x->data[i][1];
+						*_x -= A->data[row][i] * x->data[i][0];
 					}
 
 					// Podzielic przez element na diagonalnej
