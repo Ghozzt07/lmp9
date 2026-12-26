@@ -13,30 +13,6 @@ int eliminate(Matrix *mat, Matrix *b){
 	int n = mat->r;
 
 	for(int k = 0; k < n - 1; k++) {
-<<<<<<< HEAD
-		/* wybór elementu głównego w kolumnie k */
-		int max = k;
-		for(int i = k + 1; i < n; i++) {
-			if(fabs(mat->data[i][k]) > fabs(mat->data[max][k])) {
-				max = i;
-			}
-		}
-
-		/* zamiana wierszy k i max */
-		if(max != k) {
-			for(int j = k; j < n; j++) {
-				double tmp = mat->data[k][j];
-				mat->data[k][j] = mat->data[max][j];
-				mat->data[max][j] = tmp;
-			}
-
-			double tmp = b->data[k][0];
-			b->data[k][0] = b->data[max][0];
-			b->data[max][0] = tmp;
-		}
-
-		if(mat->data[k][k] == 0) {
-=======
 		// Wybor elementu glownego
 		int max_row = k;
 		double max_val = mod(mat->data[k][k]);
@@ -49,7 +25,6 @@ int eliminate(Matrix *mat, Matrix *b){
 		}		
 
 		if(max_val == 0) {
->>>>>>> 656434b (Dodanie wyboru elementu glownego)
 			return 1;
 		}
 
