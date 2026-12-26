@@ -5,17 +5,6 @@
  * Zwraca 2 - błąd nieprawidłowych rozmiarów macierzy
  */
 int  backsubst(Matrix *x, Matrix *A, Matrix *B) {
-				/**
-				 * Tutaj należy umieścić właściwą implemntację.
-				 */
-
-				/* To ponizej jest przepisaniem b do x. Nalezy to poprawic! */
-
-				// int i;
-				// for (i =0; i < x->r; i++) {
-				// 				x->data[i][0] = b->data[i][0];
-				// }
-
 				// 1. Sprawdzanie rozmiarów macierzy
 				if ( (A->r != x->r || x->r != B->r)		// czy ilosc wierszy jest taka sama w kazdej macierzy
 					|| (x->c != 1 || B->c != 1) 		// czy macierze x i B maja jedna kolumne
