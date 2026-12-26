@@ -1,7 +1,7 @@
 all:
 	gcc -Wall --pedantic src/*.c -o bin/gauss
 
-TESTY = 1
+TESTY = 1 2
 
 test: all
 	@for t in $(TESTY); do \
